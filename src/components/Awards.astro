@@ -11,7 +11,7 @@ import { site } from '../site';
         return (
           <li data-reveal>
             <Tag class="pf-award" {...(a.href ? { href: a.href, target: '_blank', rel: 'noopener' } : {})}>
-              <img src={a.badge} alt={`${a.org} ${a.title} badge`} width="136" height="136" loading="lazy" />
+              <img src={a.image} alt={`${a.org} ${a.title} certificate for the ${site.name} portfolio`} width={a.w} height={a.h} loading="lazy" />
               <span>
                 <h3>{a.title}</h3>
                 <p>{a.org} · {a.date}{a.href ? ' ↗' : ''}</p>

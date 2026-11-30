@@ -29,6 +29,23 @@ const mark = 'Engineering with intent';
     </nav>
   </div>
 
+  <!-- recognition: the awards' own badges, each linking to its page -->
+  {site.awards.some((a) => a.badge) && (
+    <ul class="ft-awards" aria-label="Awards">
+      {site.awards.filter((a) => a.badge).map((a) => {
+        const Tag = a.href ? 'a' : 'div';
+        return (
+          <li>
+            <Tag class="ft-award" {...(a.href ? { href: a.href, target: '_blank', rel: 'noopener' } : {})}>
+              <img src={a.badge} alt="" width="136" height="136" loading="lazy" />
+              <span><strong>{a.title}</strong>{a.org} · {a.date}</span>
+            </Tag>
+          </li>
+        );
+      })}
+    </ul>
+  )}
+
   <!-- the sign-off: an outline that lights up in orange round the cursor (app.ts drives --mx / --my) -->
   <p class="ft-mark" data-glow aria-label={mark}>
     <span class="ft-base" data-fit-text aria-hidden="true">{mark}</span>

@@ -143,10 +143,10 @@ export const site = {
     ],
   },
   education: { degree: 'B.E. Computer Science', school: 'Info Institute of Engineering', detail: 'Graduated May 2025 · CGPA 8.12 / 10', period: 'May 2025', grade: 'CGPA 8.12 / 10' },
-  // Shown on the canvas "Craft" section and the About page.
-  // Recognition for this site. `href` is optional; add it once the award page URL is known.
+  // Recognition for this site, shown as certificates on the About page. `href` is optional (the award's own page).
   awards: [
-    { title: 'Site of the Day', org: 'Orpetron', date: 'Nov 30, 2026', badge: '/media/awards/orpetron/SOTD.svg', href: 'https://orpetron.com/sites/portfolio-beyond-the-interface/' as string | undefined },
+    { title: 'Site of the Day', org: 'Orpetron Web Design Awards', date: 'Nov 30, 2026', badge: '/media/awards/orpetron/SOTD.svg', image: '/media/awards/orpetron/sotd-poster.webp', w: 740, h: 1088, href: 'https://orpetron.com/sites/portfolio-beyond-the-interface/' as string | undefined },
+    { title: 'Nominee', org: 'WD Awards', date: 'Nov 11, 2026', badge: undefined as string | undefined, image: '/media/awards/WD_Awards/nominee.webp', w: 1076, h: 1524, href: 'https://wdawards.com/web/portfolio-manoj-kumar' as string | undefined },
   ],
   stack: ['Go · TypeScript', 'NestJS · Next.js', 'Kafka · Redis', 'PostgreSQL', 'AWS · Kubernetes', 'Cloudflare Workers'],
   principles: [

@@ -253,6 +253,12 @@ html:not(.is-home) .loader { display: none; }
 .footer .ft-mail { font-size: clamp(17px, 1.4vw, 20px); text-decoration: underline; text-decoration-color: rgba(231, 227, 220, 0.3); text-underline-offset: 5px; }
 .footer .ft-cta .btn { margin-top: 8px; background: var(--sunstone); color: var(--ink); }
 .footer .ft-cta .btn:hover { background: var(--bone); }
+.ft-awards { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 20px 40px; }
+.ft-award { display: flex; align-items: center; gap: 18px; font-size: 15px; line-height: 1.4; color: rgba(231, 227, 220, 0.6) !important; }
+.ft-award img { width: 84px; height: 84px; flex: none; filter: invert(1); opacity: 0.9; transition: opacity 0.3s, transform 0.5s var(--ease, ease); }
+.ft-award strong { display: block; font: 400 clamp(18px, 1.5vw, 21px) var(--display); color: var(--bone); }
+a.ft-award:hover img { opacity: 1; transform: rotate(8deg) scale(1.05); }
+a.ft-award:hover strong { color: var(--sunstone); }
 .ft-cols { display: flex; gap: clamp(40px, 6vw, 96px); }
 .ft-cols h4 { margin: 0 0 14px; font: 400 15px var(--display); color: rgba(231, 227, 220, 0.6); }
 .ft-cols ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; font-size: 17px; }
@@ -482,9 +488,10 @@ html.no-webgl .home-copy { position: static !important; width: auto !important; 
 
 /* recent work: pictures with words under them, no frames */
 .pf-awards h2 { margin-bottom: 40px; }
-.pf-award-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 32px 48px; }
-.pf-award { display: flex; align-items: center; gap: 24px; color: inherit; text-decoration: none; }
-.pf-award img { width: 112px; height: 112px; flex: none; filter: invert(1); }
+.pf-award-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 260px)); gap: 40px 32px; }
+.pf-award { display: grid; gap: 16px; color: inherit; text-decoration: none; }
+.pf-award img { width: 100%; height: auto; aspect-ratio: 740 / 1088; object-fit: cover; object-position: top; display: block; border-radius: 4px; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45); transition: transform 0.5s var(--ease, ease); }
+a.pf-award:hover img { transform: translateY(-4px); }
 .pf-award span { display: grid; gap: 6px; }
 a.pf-award:hover h3 { text-decoration: underline; text-underline-offset: 4px; }
 .pf-gallery h2 { margin-bottom: 40px; }

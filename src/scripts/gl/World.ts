@@ -221,18 +221,38 @@ export class World {
     return i < 0 ? null : this.hall.works.href(i);
   }
 
+  /** The award sign at the entrance, when the pointer is on it and the exterior's opening is on stage. */
+  private pickBillboard() {
+    const b = this.castle?.billboard;
+    if (!b) return null;
+    const live = this.castle!.group.visible && this.progress < 0.1 && this.post.dim < 0.3;
+    b.hovered = false;
+    if (!live || !b.href) return null;
+    this.ray.setFromCamera(this.ndc, this.camera);
+    b.hovered = this.ray.intersectObject(b.panel, false).length > 0;
+    return b.hovered ? b.href : null;
+  }
+
   /** Returns true when the pointer is over a clickable canvas element. */
   hoverCheck(x?: number, y?: number) {
+    this.hoverLabel = '';
     if (this.mode !== 'home' || !this.ui) return false;
     if (x !== undefined && y !== undefined) this.ndc.set((x / innerWidth) * 2 - 1, -(y / innerHeight) * 2 + 1);
     const ui = !!this.ui.pick(this.ndc);
     if (ui) {
       if (this.hall) this.hall.works.hovered = -1;
+      if (this.castle) this.castle.billboard.hovered = false;
+      this.hoverLabel = this.ui.hovered?.external ? 'Open ↗' : 'Open';
       return true;
     }
-    if (this.pickWork()) return true;
-    return this.starAt(x, y) >= 0;
+    if (this.pickBillboard()) return (this.hoverLabel = 'Site of the Day ↗'), true;
+    if (this.pickWork()) return (this.hoverLabel = 'View case study'), true;
+    const star = this.starAt(x, y) >= 0;
+    if (star) this.hoverLabel = 'Favourite';
+    return star;
   }
+  /** What the custom cursor's tag says over the current canvas target (cursor.ts). */
+  hoverLabel = '';
 
 
   /** The visitor's favourite (a star over the roof) under the pointer, or −1; also marks it hovered. */
@@ -254,6 +274,11 @@ export class World {
     const t = this.ui.pick(this.ndc);
     if (t) {
       this.onNavigate(t.href, !!t.external);
+      return true;
+    }
+    const award = this.pickBillboard();
+    if (award) {
+      this.onNavigate(award, true);
       return true;
     }
     const href = this.pickWork();

@@ -481,6 +481,12 @@ html.no-webgl .home-copy { position: static !important; width: auto !important; 
 .pf-details-title { grid-column: 1 / -1; }
 
 /* recent work: pictures with words under them, no frames */
+.pf-awards h2 { margin-bottom: 40px; }
+.pf-award-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 32px 48px; }
+.pf-award { display: flex; align-items: center; gap: 24px; color: inherit; text-decoration: none; }
+.pf-award img { width: 112px; height: 112px; flex: none; filter: invert(1); }
+.pf-award span { display: grid; gap: 6px; }
+a.pf-award:hover h3 { text-decoration: underline; text-underline-offset: 4px; }
 .pf-gallery h2 { margin-bottom: 40px; }
 .pf-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 44px 24px; }
 .pf-tile { display: grid; gap: 10px; color: inherit; text-decoration: none; }
@@ -776,3 +782,27 @@ html.js [data-reveal].in { opacity: 1; transform: none; }
   .cr-owned .cr-still { order: -1; }
 }
 @media (prefers-reduced-motion: reduce) { .cr-still img { transition: none; } }
+
+/* ---------- cursor: a design-tool arrow, a tag and a selection box (scripts/cursor.ts) ---------- */
+html.has-cursor, html.has-cursor * { cursor: none !important; }
+html.has-cursor input, html.has-cursor textarea, html.has-cursor [contenteditable="true"] { cursor: text !important; }
+.fc-arrow, .fc-tag, .fc-box { position: fixed; left: 0; top: 0; pointer-events: none; opacity: 0; will-change: transform; }
+html.cursor-on .fc-arrow { opacity: 1; }
+.fc-arrow { z-index: 2147483001; margin: -2px 0 0 -2px; transition: opacity 0.15s; }
+.fc-arrow svg { display: block; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.35)); transform-origin: 2px 2px; transition: transform 0.18s var(--ease, ease), opacity 0.12s; }
+.fc-arrow.is-over .fc-a { opacity: 0; }
+/* over anything clickable the real pointing hand shows (a browser cannot recolour it); the tag and box carry the brand colour */
+html.has-cursor.cursor-over, html.has-cursor.cursor-over * { cursor: pointer !important; }
+.fc-arrow.is-down .fc-a { transform: scale(0.88); }
+.fc-ripple { position: fixed; z-index: 2147483000; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; border: 2px solid #e0814f; pointer-events: none; animation: fc-ripple 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) forwards; }
+@keyframes fc-ripple { to { transform: scale(4.5); opacity: 0; } }
+.fc-tag { z-index: 2147483001; padding: 5px 11px 6px; border-radius: 999px; background: #e0814f; color: #fff; font: 500 14px/1 var(--display, system-ui); white-space: nowrap; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.28); transition: opacity 0.15s, background 0.15s; }
+html.cursor-on .fc-tag.is-on { opacity: 1; }
+.fc-tag.is-down { background: #c46a38; }
+.fc-box { z-index: 2147482999; border: 1.5px solid #e0814f; border-radius: 6px; background: rgba(224, 129, 79, 0.08); transition: opacity 0.15s; }
+html.cursor-on .fc-box.is-on { opacity: 1; }
+.fc-box i { position: absolute; width: 7px; height: 7px; background: #fff; border: 1.5px solid #e0814f; border-radius: 1px; }
+.fc-box i:nth-child(1) { left: -4.5px; top: -4.5px; }
+.fc-box i:nth-child(2) { right: -4.5px; top: -4.5px; }
+.fc-box i:nth-child(3) { left: -4.5px; bottom: -4.5px; }
+.fc-box i:nth-child(4) { right: -4.5px; bottom: -4.5px; }

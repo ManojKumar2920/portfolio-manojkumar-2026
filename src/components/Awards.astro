@@ -1,0 +1,25 @@
+---
+import { site } from '../site';
+---
+
+{site.awards.length > 0 && (
+  <section class="pf-awards">
+    <h2>Awards</h2>
+    <ul class="pf-award-list">
+      {site.awards.map((a) => {
+        const Tag = a.href ? 'a' : 'div';
+        return (
+          <li data-reveal>
+            <Tag class="pf-award" {...(a.href ? { href: a.href, target: '_blank', rel: 'noopener' } : {})}>
+              <img src={a.badge} alt={`${a.org} ${a.title} badge`} width="136" height="136" loading="lazy" />
+              <span>
+                <h3>{a.title}</h3>
+                <p>{a.org} · {a.date}{a.href ? ' ↗' : ''}</p>
+              </span>
+            </Tag>
+          </li>
+        );
+      })}
+    </ul>
+  </section>
+)}

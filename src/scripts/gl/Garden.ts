@@ -123,7 +123,7 @@ export class Garden {
     this.buildStones();
     this.buildPond(assets.pond);
     // the hummingbird model's beak points 135° off +Z
-    this.birds = new Birds(assets.bird, o.isMobile ? 2 : 3, o.blossoms, [...o.perches, ...tops], (-3 * Math.PI) / 4);
+    this.birds = new Birds(assets.bird, o.isMobile ? 4 : 9, o.blossoms, [...o.perches, ...tops], (-3 * Math.PI) / 4);
     this.group.add(this.birds.group);
   }
 

@@ -144,6 +144,10 @@ export const site = {
   },
   education: { degree: 'B.E. Computer Science', school: 'Info Institute of Engineering', detail: 'Graduated May 2025 · CGPA 8.12 / 10', period: 'May 2025', grade: 'CGPA 8.12 / 10' },
   // Shown on the canvas "Craft" section and the About page.
+  // Recognition for this site. `href` is optional; add it once the award page URL is known.
+  awards: [
+    { title: 'Site of the Day', org: 'Orpetron', date: 'Nov 30, 2026', badge: '/media/awards/orpetron/SOTD.svg', href: 'https://orpetron.com/sites/portfolio-beyond-the-interface/' as string | undefined },
+  ],
   stack: ['Go · TypeScript', 'NestJS · Next.js', 'Kafka · Redis', 'PostgreSQL', 'AWS · Kubernetes', 'Cloudflare Workers'],
   principles: [
     { title: 'Built to last', line: 'Readable code, typed boundaries, tests where they pay off.' },

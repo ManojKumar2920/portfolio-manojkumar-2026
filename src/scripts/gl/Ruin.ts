@@ -3,6 +3,7 @@ import { gardenBenchGeometry, woodTexture } from './furniture';
 import type { GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { EXTERIOR, type LightState } from './timeline';
 import { Petals, type PetalTree } from './Petals';
+import { Billboard } from './Billboard';
 import { NOTE, groundAt, isWater, pathMask, pathNearest, pondD, surfaceAt } from './landscape';
 import { Garden, type GardenAssets } from './Garden';
 import type { Blossom } from './Birds';
@@ -84,6 +85,8 @@ export class Ruin {
   /** fence-post tops (birds perch here) */
   private perches: THREE.Vector3[] = [];
   private lastTime = -1;
+  /** the Site of the Day certificate beside the entrance view */
+  billboard: Billboard;
 
   constructor(gltf: GLTF, assets: GardenAssets & { trees: GLTF }, private isMobile: boolean, private env: THREE.Texture | null) {
     const root = gltf.scene;
@@ -107,6 +110,9 @@ export class Ruin {
     this.lit.push(...this.garden.materials);
     this.group.add(this.garden.group);
     this.buildBenches();
+    this.billboard = new Billboard(this.tall, new THREE.Vector3(...EXTERIOR[0].pos));
+    this.lit.push(...this.billboard.materials);
+    this.group.add(this.billboard.group);
     this.flies = this.buildFireflies();
     this.buildRidges();
 
@@ -277,7 +283,7 @@ export class Ruin {
   }
 
   /** Points on the outer shell of each canopy, low enough to be seen, with an outward direction. */
-  private sampleBlossoms(trees: THREE.Object3D[], perTree = 24): Blossom[] {
+  private sampleBlossoms(trees: THREE.Object3D[], perTree = 36): Blossom[] {
     const out: Blossom[] = [];
     const v = new THREE.Vector3();
     for (const t of trees) {
@@ -911,6 +917,7 @@ export class Ruin {
     if (this.group.visible) {
       this.petals?.update(dt);
       this.garden?.update(dt, s);
+      this.billboard.update(dt);
     }
     const lum = s.castle.r * 0.3 + s.castle.g * 0.55 + s.castle.b * 0.15;
     const night = THREE.MathUtils.smoothstep(s.windows, 0.3, 1);

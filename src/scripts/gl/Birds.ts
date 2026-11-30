@@ -27,7 +27,7 @@ type ClipKey = keyof typeof CLIP;
 type State = 'fly' | 'feed' | 'land' | 'perch' | 'takeoff';
 
 /** World size: a real hummingbird would be invisible at this scale, so they are drawn a few times life size. */
-const SIZE = 0.075;
+const SIZE = 0.095;
 const SPEED = 1.1;
 
 class Bird {

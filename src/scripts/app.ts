@@ -9,6 +9,7 @@ import { hideLoader, loaderProgress, showLoader } from './loader';
 import { mountSocial } from './social';
 import { mountLovePage } from './love';
 import { sound, wireSound } from './sound';
+import { initCursor } from './cursor';
 
 const html = document.documentElement;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -355,6 +356,7 @@ addEventListener('pointermove', (e) => {
   if (!world || world.mode !== 'home') return;
   const overUi = (e.target as Element).closest('.nav a');
   html.classList.toggle('is-pointer', !overUi && world.hoverCheck(e.clientX, e.clientY));
+  html.dataset.cursorLabel = world.hoverLabel;
 });
 addEventListener('click', (e) => {
   if (!world || world.mode !== 'home') return;
@@ -434,4 +436,5 @@ async function boot() {
   });
 }
 
+initCursor();
 boot();

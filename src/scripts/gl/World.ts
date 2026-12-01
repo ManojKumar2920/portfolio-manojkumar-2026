@@ -247,9 +247,7 @@ export class World {
     }
     if (this.pickBillboard()) return (this.hoverLabel = 'Site of the Day ↗'), true;
     if (this.pickWork()) return (this.hoverLabel = 'View case study'), true;
-    const star = this.starAt(x, y) >= 0;
-    if (star) this.hoverLabel = 'Favourite';
-    return star;
+    return this.starAt(x, y) >= 0; // stars have their own hover card: no cursor tag
   }
   /** What the custom cursor's tag says over the current canvas target (cursor.ts). */
   hoverLabel = '';

@@ -97,21 +97,24 @@ export function initCursor() {
     // what is under the pointer: a DOM element (re-measured, the page moves under a still pointer) or a canvas target
     let text2 = '';
     let rect: DOMRect | null = null;
+    let canvasOver = false;
     if (target && target.isConnected) {
       const b = target.getBoundingClientRect();
       // not a box round the whole page: anything very large is left to the tag
       if (b.width > 8 && b.height > 8 && b.width * b.height < innerWidth * innerHeight * 0.45) rect = b;
       text2 = labelFor(target);
     } else if (html.classList.contains('is-pointer')) {
-      text2 = html.dataset.cursorLabel || 'Open';
+      text2 = html.dataset.cursorLabel || ''; // a canvas target with no label (a star) gets the hand but no tag
+      canvasOver = true;
     }
     if (text2 !== label) {
       label = text2;
       tag.textContent = text2;
     }
+    const over = (!!text2 || canvasOver) && !text;
     tag.classList.toggle('is-on', !!text2 && !text);
-    arrow.classList.toggle('is-over', !!text2);
-    html.classList.toggle('cursor-over', !!text2 && !text);
+    arrow.classList.toggle('is-over', over);
+    html.classList.toggle('cursor-over', over);
 
     if (rect) {
       const pad = 5;
